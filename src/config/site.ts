@@ -6,7 +6,7 @@ export type Lang = "fi" | "sv" | "en";
 export const SITE_URL = "https://pitkansillankatu18.com";
 
 // Päivitetty-päivämäärä (ISO) – näkyy footerissa ja sitemapissa
-export const LAST_UPDATED = "2026-10-21";
+export const LAST_UPDATED = "2026-11-30";
 
 export const SALE = {
   salePriceDebtFree: 108000,
@@ -41,8 +41,8 @@ export const BROKER = {
 
 export const OWNER = {
   name: "Petri Kopsa",
-  phone: "050 306 0635",
-  email: "info@terassitalo.com",
+  phone: "041 328 7479",
+  email: "petri.kopsa@gmail.com",
 } as const;
 
 export const LINKS = {
@@ -77,9 +77,14 @@ export function formatEur(n: number, lang: Lang): string {
   }).format(n);
 }
 
-// "050 306 0635" → "+358503060635" (tel:-linkkejä varten)
+// "041 328 7479" → "+358413287479" (tel:-linkkejä varten)
 export function telHref(phone: string): string {
   return "tel:+358" + phone.replace(/\s/g, "").replace(/^0/, "");
+}
+
+// "041 328 7479" → "+358 41 328 7479" (kansainvälinen näyttömuoto)
+export function intlPhone(phone: string): string {
+  return "+358 " + phone.replace(/^0/, "");
 }
 
 // "2026-10-21" → "21.10.2026" (fi/sv) tai "21 October 2026" (en)

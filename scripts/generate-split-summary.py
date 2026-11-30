@@ -11,9 +11,10 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-font = next((p for p in [Path('/System/Library/Fonts/Supplemental/Arial.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')] if p.exists()), None)
+# Liberation Sans on mitoiltaan yhteensopiva Arialin kanssa, joten asettelu pysyy samana Linuxissa.
+font = next((p for p in [Path('/System/Library/Fonts/Supplemental/Arial.ttf'), Path('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')] if p.exists()), None)
 if not font:
-    raise SystemExit('Asenna Arial- tai DejaVu Sans -fontti ennen PDF:n generointia.')
+    raise SystemExit('Asenna Arial-, Liberation Sans- tai DejaVu Sans -fontti ennen PDF:n generointia.')
 pdfmetrics.registerFont(TTFont('PublicSans', str(font)))
 styles = getSampleStyleSheet()
 for name in ['Normal', 'Title', 'Heading2']:
@@ -53,6 +54,6 @@ p('Omistajan ilmoittama tavoite on käsittely marraskuulle 2026 suunnitellussa y
 p('Mahdollinen toteutus edellyttää asianmukaiset taloyhtiön päätökset, viranomaisluvat, rekisteröinnit ja tarvittavat rakennustyöt. Luonnoksen mukaan osakas vastaisi toteutuskustannuksista; lopulliset vastuut vahvistetaan päätöksissä ja asiakirjoissa.')
 p('Liitteet ja lisätiedot', 'Heading2')
 p('Värikoodatut pohjapiirrokset: ARK 1-1 (katutaso) ja ARK 1-2 (pohjakerros), alkuperäiset työpiirustukset 28.9.2026, jaon värirajaus 17.10.2026. Ladattavissa sivun jakoesitysosiosta.')
-p('Lähteet: osakkaan jakoluonnos 17.10.2026 ja hallituksen pöytäkirjan 5/2026 § 4. Alkuperäistä pöytäkirjaa tai kutsuluonnosta ei julkaista tämän yhteenvedon mukana. Lisätiedot: info@terassitalo.com · pitkansillankatu18.com', 'SmallPublic')
+p('Lähteet: osakkaan jakoluonnos 17.10.2026 ja hallituksen pöytäkirjan 5/2026 § 4. Alkuperäistä pöytäkirjaa tai kutsuluonnosta ei julkaista tämän yhteenvedon mukana. Lisätiedot: petri.kopsa@gmail.com · pitkansillankatu18.com', 'SmallPublic')
 doc.build(story)
 print(out)

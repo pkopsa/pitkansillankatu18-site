@@ -1,5 +1,12 @@
 # Muutosloki
 
+## 6.0.3 – 2026-11-30
+
+- Omistajan yhteystiedot (vuokraus ja esittelyt): puhelin 041 328 7479 ja sähköposti petri.kopsa@gmail.com. Vanha numero 050 306 0635 päättyy 1.12.2026 ja info@terassitalo.com-postilaatikko päättyi 11.11.2026 (Petrin päätös 30.11.2026; korvaa `DECISIONS-v6.md`:n vaiheen 1 linjauksen omistajan sähköpostista).
+- Esittelyvarauksen soittopainike lukee numeron `OWNER.phone`-arvosta (`telHref`, uusi `intlPhone`); kovakoodattu numero poistettu `ContactSection.tsx`:stä.
+- Julkinen yhteenveto-PDF generoitu uudelleen: lisätietojen osoite päivitetty, muu sisältö ennallaan. Skripti käyttää Linuxissa Liberation Sans -fonttia (Arial-yhteensopivat mitat).
+- `LAST_UPDATED` 30.11.2026.
+
 ## 6.0.2 – 2026-10-21
 
 - Myyntipainikkeet ja Offerin url osoittavat Asunto Björndahlin julkaisemaan Kauppalehti Toimitilat -ilmoitukseen; footerin ja RealEstateAgentin linkki välittäjän kotisivulle (`BROKER.websiteUrl`).
