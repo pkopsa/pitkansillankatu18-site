@@ -527,34 +527,6 @@ export default function HomeContent({ initialLang = "fi" }: { initialLang?: Lang
         </div>
       </section>
 
-      {/* ── TALOYHTIÖ ───────────────────────────────────────────────── */}
-      <section aria-label={t.hcTitle} className="py-14 px-4 lg:py-24 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <h2 className="text-3xl lg:text-5xl font-bold text-center mb-3 text-slate-800">{t.hcTitle}</h2>
-            <p className="text-center text-slate-500 mb-8 lg:mb-12">{t.hcSubtitle}</p>
-          </FadeIn>
-          <FadeIn delay={100}>
-            <div className="bg-slate-50 rounded-2xl lg:rounded-3xl p-6 lg:p-10 border border-slate-200 shadow-sm space-y-8">
-              <div>
-                <h3 className="text-lg font-bold text-slate-800 mb-3">{t.hcInvestTitle}</h3>
-                <p className="text-sm text-slate-600 mb-3">{t.hcInvestIntro}</p>
-                <ul className="space-y-2 text-sm text-slate-700">
-                  {[t.hcInvest1, t.hcInvest2, t.hcInvest3, t.hcInvest4].map((item) => (
-                    <li key={item} className="flex gap-2"><span className="text-slate-400 shrink-0" aria-hidden>•</span><span>{item}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-800 mb-3">{t.hcFutureTitle}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{t.hcFutureText}</p>
-              </div>
-              <p className="text-sm text-slate-600 border-t border-slate-200 pt-4">{t.saleDocsNote}</p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
       {/* ── SIJAINTI & HISTORIA ─────────────────────────────────────── */}
       <section className="py-14 px-4 lg:py-24 lg:px-8 bg-slate-50">
         <div className="max-w-6xl mx-auto">

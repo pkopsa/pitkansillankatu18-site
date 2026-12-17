@@ -197,18 +197,6 @@ export const translations = {
     saleRentNote: "Tila on myynnin aikana vuokrattavissa yrityskäyttöön; mahdolliset vuokrasopimukset sovitetaan kaupan ehtoihin.",
     saleDocsNote: "Taloyhtiön asiakirjat ja kauppaa koskevat tiedot saat välittäjältä.",
 
-    // Taloyhtiö
-    hcTitle: "Taloyhtiö ja kiinteistön kunto",
-    hcSubtitle: "As Oy Kokkolan Pitkänsillankatu 18",
-    hcInvestTitle: "🔧 Suoritetut suuret investoinnit",
-    hcInvestIntro: "Kiinteistöstä (rak. 1943) on pidetty hyvää huolta. Merkittäviä korjauksia on tehty:",
-    hcInvest1: "Hissien uusiminen ja korien kunnostus (2025)",
-    hcInvest2: "Kaukolämpölaitteiston uusiminen ja sähköautojen latauspisteet (2024)",
-    hcInvest3: "Julkisivu-urakka, parvekekaiteet ja ulko-ovet (2018)",
-    hcInvest4: "Viemäreiden uusiminen (2003)",
-    hcFutureTitle: "📋 Tulevaisuuden näkymät",
-    hcFutureText: "Lähivuosien korjaustarpeet ovat maltillisia (mm. IV-nuohous 2026). 2030-luvun alussa on edessä vesikatteen uusiminen ja alkuperäisten käyttövesiputkien uusimisen suunnittelu.",
-
     // Historia & sijainti
     historyTitle: "Sijainti",
     historySub: "Kokkolan ydinkeskustan sijainti tarjoaa yrityksille näkyvyyttä ja palvelut lähellä.",
@@ -484,17 +472,6 @@ export const translations = {
     saleRentNote: "Lokalen kan hyras ut för företagsbruk under försäljningen; eventuella hyresavtal anpassas till köpevillkoren.",
     saleDocsNote: "Bostadsbolagets handlingar och uppgifter om köpet får du av mäklaren.",
 
-    hcTitle: "Bostadsbolaget och fastighetens skick",
-    hcSubtitle: "Bostads Ab Karleby Långbrogatan 18",
-    hcInvestTitle: "🔧 Genomförda stora investeringar",
-    hcInvestIntro: "Fastigheten (byggd 1943) har underhållits väl. Betydande renoveringar har genomförts:",
-    hcInvest1: "Hissrenovering och korgrestaurering (2025)",
-    hcInvest2: "Förnyelse av fjärrvärme och laddstationer för elbilar (2024)",
-    hcInvest3: "Fasadrenovering, balkongräcken och ytterdörrar (2018)",
-    hcInvest4: "Förnyelse av avlopp (2003)",
-    hcFutureTitle: "📋 Framtidsutsikter",
-    hcFutureText: "Reparationsbehoven under de närmaste åren är måttliga (bl.a. ventilationsrensning 2026). I början av 2030-talet står takomläggning och planering av byte av ursprungliga vattenledningsrör i tur.",
-
     historyTitle: "Läge",
     historySub: "Stadskärnans centrala adress ger synlighet och service nära till hands.",
     historyCaption: "Pitkänsillankatu 18 – Terassitalo",
@@ -763,17 +740,6 @@ export const translations = {
     saleListingBtn: "View the sales listing",
     saleRentNote: "The space can be rented for business use during the sale; any leases will be aligned with the terms of the sale.",
     saleDocsNote: "The housing company's documents and details of the sale are available from the agent.",
-
-    hcTitle: "Housing company and property condition",
-    hcSubtitle: "As Oy Kokkolan Pitkänsillankatu 18",
-    hcInvestTitle: "🔧 Major completed investments",
-    hcInvestIntro: "The property (built 1943) has been well maintained. Significant renovations have been completed:",
-    hcInvest1: "Elevator renovation and cabin restoration (2025)",
-    hcInvest2: "District heating system renewal and EV charging stations (2024)",
-    hcInvest3: "Facade renovation, balcony railings and exterior doors (2018)",
-    hcInvest4: "Sewer renewal (2003)",
-    hcFutureTitle: "📋 Future outlook",
-    hcFutureText: "Near-term repair needs are moderate (incl. duct cleaning 2026). In the early 2030s the roof replacement and planning for the original water pipe replacement are ahead.",
 
     historyTitle: "Location",
     historySub: "A central city centre address with visibility and services close by.",

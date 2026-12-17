@@ -5,6 +5,7 @@
 - **Jakoehdotus poistettu:** As Oy Kokkolan Pitkänsillankatu 18:n ylimääräinen yhtiökokous 16.12.2026 ei hyväksynyt LH 19:n jakoa. Kohdetta myydään ja vuokrataan yhtenä 225 m² kokonaisuutena.
 - Poistettu sivulta jakoesitysosio (#jakoesitys), osakeryhmät, värikoodatut pohjapiirrokset ja PDF-linkit kaikilla kielillä; gallerian pohjakerroksen otsikosta ja tekstistä viittaus A 19B:hen; alatunnisteen vastuuvapauslausekkeesta maininta jakoesityksestä.
 - Poistettu tiedostot: jakoehdotuksen julkinen yhteenveto-PDF, kaksi pohjapiirros-PDF:ää, neljä pohjapiirroskuvaa ja `scripts/generate-split-summary.py`. `SPLIT`- ja `SPLIT_SUMMARY_PDF`-asetukset poistettu `site.ts`:stä.
+- **Taloyhtiö ja kiinteistön kunto -osio poistettu** (fi/sv/en): taloyhtiön investoinnit ja korjausnäkymät löytyvät Etuovi- ja Oikotie-ilmoituksista sekä välittäjältä. Myyntiosion maininta taloyhtiön asiakirjoista välittäjältä säilyy.
 - UAT: jakoesityksen testit PK18-UAT-02…04 korvattu yhdellä testillä, joka varmistaa, ettei jakoehdotus näy sivulla ja vanhat PDF:t palauttavat 404.
 
 ## 6.0.4 – 2026-12-17
