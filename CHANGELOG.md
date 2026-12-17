@@ -1,5 +1,12 @@
 # Muutosloki
 
+## 6.0.5 – 2026-12-17
+
+- **Jakoehdotus poistettu:** As Oy Kokkolan Pitkänsillankatu 18:n ylimääräinen yhtiökokous 16.12.2026 ei hyväksynyt LH 19:n jakoa. Kohdetta myydään ja vuokrataan yhtenä 225 m² kokonaisuutena.
+- Poistettu sivulta jakoesitysosio (#jakoesitys), osakeryhmät, värikoodatut pohjapiirrokset ja PDF-linkit kaikilla kielillä; gallerian pohjakerroksen otsikosta ja tekstistä viittaus A 19B:hen; alatunnisteen vastuuvapauslausekkeesta maininta jakoesityksestä.
+- Poistettu tiedostot: jakoehdotuksen julkinen yhteenveto-PDF, kaksi pohjapiirros-PDF:ää, neljä pohjapiirroskuvaa ja `scripts/generate-split-summary.py`. `SPLIT`- ja `SPLIT_SUMMARY_PDF`-asetukset poistettu `site.ts`:stä.
+- UAT: jakoesityksen testit PK18-UAT-02…04 korvattu yhdellä testillä, joka varmistaa, ettei jakoehdotus näy sivulla ja vanhat PDF:t palauttavat 404.
+
 ## 6.0.4 – 2026-12-17
 
 - **Hinta:** velaton hinta 89 000 € (oli 108 000 €): myyntihinta 52 011 € + velkaosuus 36 989 €. Petrin ja välittäjän vahvistama linja 17.12.2026; sama hinta Oikotiellä ja Kosekin toimitilarekisterissä.

@@ -10,7 +10,7 @@ import PropertyMap from "@/components/PropertyMap";
 import Lightbox, { type LightboxImage } from "@/components/Lightbox";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { Lang, translations, type T } from "@/translations";
-import { BROKER, LINKS, OWNER, SALE, SITE_URL, SPLIT, SPLIT_SUMMARY_PDF, telHref } from "@/config/site";
+import { BROKER, LINKS, OWNER, SALE, SITE_URL, telHref } from "@/config/site";
 import { GALLERY, HERO_IMAGE, webpLoader, type GalleryImage } from "@/data/gallery";
 
 function FadeIn({
@@ -65,12 +65,6 @@ function FadeIn({
     </div>
   );
 }
-
-// Pohjapiirrokset: WebP sivulle, PDF ladattavaksi
-const FLOOR_PLANS = [
-  { key: "splitPlan1", altKey: "splitPlan1Alt", img: "/img/pohjapiirros/pk18-pohjapiirros-katutaso-lh19a-a19b", pdf: "/docs/pk18-pohjapiirros-katutaso-lh19a-a19b.pdf" },
-  { key: "splitPlan2", altKey: "splitPlan2Alt", img: "/img/pohjapiirros/pk18-pohjapiirros-pohjakerros-a19b", pdf: "/docs/pk18-pohjapiirros-pohjakerros-a19b.pdf" },
-] as const;
 
 const HISTORY_IMAGE = "/katu-historia.jpeg";
 
@@ -216,7 +210,6 @@ export default function HomeContent({ initialLang = "fi" }: { initialLang?: Lang
     { title: t.galleryExtra, images: GALLERY.extra },
   ];
 
-  const floorPlanLightbox: LightboxImage[] = FLOOR_PLANS.map((p) => ({ src: p.img, alt: t[p.altKey] }));
 
   const ecosystem = [
     { icon: "🧭", title: t.eco1Title, desc: t.eco1Desc, link: t.eco1Link, href: LINKS.petrikopsa },
@@ -492,60 +485,6 @@ export default function HomeContent({ initialLang = "fi" }: { initialLang?: Lang
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ── HUONEISTON JAKO – ESITYS ────────────────────────────────── */}
-      <section id="jakoesitys" className="py-14 px-4 lg:py-24 lg:px-8 bg-slate-50">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn>
-            <p className="text-teal-700 text-sm lg:text-base font-semibold tracking-widest uppercase mb-3 text-center">{t.splitBadge}</p>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-6 lg:mb-8 text-slate-800 text-balance">{t.splitTitle}</h2>
-            <p className="text-base lg:text-lg text-slate-700 leading-relaxed mb-8 max-w-3xl mx-auto">{t.splitIntro}</p>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mb-6">
-            {[
-              { title: t.splitCard1Title, body: t.splitCard1Body, id: SPLIT.commercial.id, cls: "border-blue-500 bg-blue-50", tag: "bg-blue-600" },
-              { title: t.splitCard2Title, body: t.splitCard2Body, id: SPLIT.residential.id, cls: "border-green-600 bg-green-50", tag: "bg-green-700" },
-            ].map((card) => (
-              <FadeIn key={card.id}>
-                <div className={`rounded-2xl p-6 lg:p-8 border-2 h-full ${card.cls}`}>
-                  <span className={`inline-block text-white text-sm font-bold px-3 py-1 rounded-full mb-3 ${card.tag}`}>{card.id}</span>
-                  <p className="text-base lg:text-lg font-bold text-slate-900 mb-2">{card.title}</p>
-                  <p className="text-sm lg:text-base text-slate-700 leading-relaxed">{card.body}</p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-          <p className="text-xs lg:text-sm text-slate-600 leading-relaxed mb-10 max-w-3xl mx-auto">{t.splitSmall}</p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 mb-8">
-            {FLOOR_PLANS.map((plan, i) => (
-              <FadeIn key={plan.pdf}>
-                <figure className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                  <button
-                    onClick={() => openLightbox(floorPlanLightbox, i)}
-                    className="relative block w-full aspect-[800/1132] cursor-zoom-in"
-                    aria-label={`${t.splitEnlarge}: ${t[plan.key]}`}
-                  >
-                    <Image loader={webpLoader} src={plan.img} alt={t[plan.altKey]} fill sizes="(max-width: 640px) 100vw, 480px" className="object-contain" />
-                  </button>
-                  <figcaption className="flex flex-wrap items-center justify-between gap-2 mt-3">
-                    <span className="font-semibold text-slate-800 text-sm lg:text-base">{t[plan.key]}</span>
-                    <a href={plan.pdf} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-600">
-                      📄 {t.splitDownload}
-                    </a>
-                  </figcaption>
-                </figure>
-              </FadeIn>
-            ))}
-          </div>
-          <a href={SPLIT_SUMMARY_PDF} target="_blank" rel="noopener noreferrer" className="inline-flex mb-3 text-teal-700 font-semibold underline underline-offset-4">
-            {t.splitSummaryDownload}
-          </a>
-          <p className="mb-6 text-sm text-slate-600 max-w-3xl">{t.splitSummaryNote}</p>
-          <p className="text-base lg:text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto">{t.splitOutro}</p>
         </div>
       </section>
 
