@@ -1,5 +1,12 @@
 # Muutosloki
 
+## 6.0.4 – 2026-12-17
+
+- **Hinta:** velaton hinta 89 000 € (oli 108 000 €): myyntihinta 52 011 € + velkaosuus 36 989 €. Petrin ja välittäjän vahvistama linja 17.12.2026; sama hinta Oikotiellä ja Kosekin toimitilarekisterissä.
+- Neliöhinta pyöristetään kokonaisiin euroihin (89 000 / 225 → 396 €/m²) sivulla, metatiedoissa ja JSON-LD:n yksikköhinnassa.
+- UAT-testi PK18-UAT-01 lukee hinnan ja neliöhinnan `src/config/site.ts`:stä kovakoodattujen lukujen sijaan.
+- `LAST_UPDATED` 17.12.2026.
+
 ## 6.0.3 – 2026-11-30
 
 - Omistajan yhteystiedot (vuokraus ja esittelyt): puhelin 041 328 7479 ja sähköposti petri.kopsa@gmail.com. Vanha numero 050 306 0635 päättyy 1.12.2026 ja info@terassitalo.com-postilaatikko päättyi 11.11.2026 (Petrin päätös 30.11.2026; korvaa `DECISIONS-v6.md`:n vaiheen 1 linjauksen omistajan sähköpostista).

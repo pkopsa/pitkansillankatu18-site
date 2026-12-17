@@ -20,19 +20,20 @@ test.beforeEach(async ({ context }) => {
 for (const lang of langs) {
   const path = pathFor(lang);
   const t = translations[lang];
-  test(`PK18-UAT-01 ${lang}: hinta ja 480 €/m² kaikissa metatiedoissa`, async ({ page }) => {
+  test(`PK18-UAT-01 ${lang}: hinta ja €/m² kaikissa metatiedoissa`, async ({ page }) => {
     await visit(page, path);
-    const price = compact(formatEur(108000, lang));
+    const price = compact(formatEur(SALE.salePriceDebtFree, lang));
+    const perSqm = String(SALE_PRICE_PER_SQM);
     for (const selector of ['title', 'meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) {
       const el = page.locator(selector === 'title' ? 'head title' : selector);
       const text = selector === "title" ? await el.innerText() : await el.getAttribute("content");
-      expect(compact(text!)).toContain(price); expect(text).toContain("480");
+      expect(compact(text!)).toContain(price); expect(text).toContain(perSqm);
     }
-    await expect(page.locator("#myynti")).toContainText("480");
+    await expect(page.locator("#myynti")).toContainText(perSqm);
     const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)["@graph"];
     const offer = graph.find((n: Record<string, string>) => n.businessFunction?.endsWith("#Sell"));
-    expect(offer.price).toBe(SALE.salePriceDebtFree); expect(offer.priceSpecification.price).toBe(480);
-    expect(SALE_PRICE_PER_SQM).toBe(480);
+    expect(offer.price).toBe(SALE.salePriceDebtFree); expect(offer.priceSpecification.price).toBe(SALE_PRICE_PER_SQM);
+    expect(SALE_PRICE_PER_SQM).toBe(Math.round(SALE.salePriceDebtFree / SALE.area));
   });
   test(`PK18-UAT-02 ${lang}: oikea jako ja osakeryhmät`, async ({ page }) => {
     await visit(page, path); const text = await page.locator("#jakoesitys").innerText();

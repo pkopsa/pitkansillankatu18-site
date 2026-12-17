@@ -6,11 +6,11 @@ export type Lang = "fi" | "sv" | "en";
 export const SITE_URL = "https://pitkansillankatu18.com";
 
 // Päivitetty-päivämäärä (ISO) – näkyy footerissa ja sitemapissa
-export const LAST_UPDATED = "2026-11-30";
+export const LAST_UPDATED = "2026-12-17";
 
 export const SALE = {
-  salePriceDebtFree: 108000,
-  label: "108 000 €", // velaton
+  salePriceDebtFree: 89000, // velaton; laskettu 108 000 → 89 000 € 17.12.2026
+  label: "89 000 €", // velaton
   area: 225,
   areaBasis: {
     fi: "yhtiöjärjestyksen mukainen, sisältää pohjakerroksen",
@@ -25,7 +25,8 @@ export const SPLIT = {
   residential: { id: "A 19B", area: 118, shares: [2333, 2450] as const },
 } as const;
 
-export const SALE_PRICE_PER_SQM = SALE.salePriceDebtFree / SALE.area;
+// Pyöristetään kokonaisiin euroihin: 89 000 / 225 = 395,56 → 396 €/m²
+export const SALE_PRICE_PER_SQM = Math.round(SALE.salePriceDebtFree / SALE.area);
 export const SPLIT_SUMMARY_PDF = "/docs/pk18-jakoehdotus-julkinen-yhteenveto-20261017.pdf";
 
 export const BROKER = {
