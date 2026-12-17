@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { SALE, SALE_PRICE_PER_SQM, LINKS, SPLIT_SUMMARY_PDF, RENT, formatEur } from "../../src/config/site";
+import { SALE, SALE_PRICE_PER_SQM, LINKS, RENT, formatEur } from "../../src/config/site";
 import { translations, type Lang } from "../../src/translations";
 import { GALLERY } from "../../src/data/gallery";
 import { calculateRentEstimate } from "../../src/lib/rent";
@@ -35,36 +35,15 @@ for (const lang of langs) {
     expect(offer.price).toBe(SALE.salePriceDebtFree); expect(offer.priceSpecification.price).toBe(SALE_PRICE_PER_SQM);
     expect(SALE_PRICE_PER_SQM).toBe(Math.round(SALE.salePriceDebtFree / SALE.area));
   });
-  test(`PK18-UAT-02 ${lang}: oikea jako ja osakeryhmät`, async ({ page }) => {
-    await visit(page, path); const text = await page.locator("#jakoesitys").innerText();
-    for(const value of ["LH 19A", "A 19B", "107 m²", "118 m²", "2226–2332", "2333–2450"]) expect(text).toContain(value);
-    expect(text).not.toMatch(/VEN02|\b131\s*m²|\b94\s*m²/);
-    expect(107 + 118).toBe(SALE.area);
-  });
-  test(`PK18-UAT-03 ${lang}: kuvat latautuvat ja kolme PDF-linkkiä toimivat`, async ({ page, request }) => {
-    await visit(page, path); const section = page.locator("#jakoesitys");
-    await section.evaluate(el => el.scrollIntoView());
-    const images = section.locator("img"); await expect(images).toHaveCount(2);
-    for(const image of await images.all()) {
-      await image.evaluate(el => el.scrollIntoView({ block: "center" }));
-      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-      expect((await image.getAttribute("alt"))!.length).toBeGreaterThan(15);
+  test(`PK18-UAT-02 ${lang}: hylätty jakoehdotus ei näy sivulla`, async ({ page, request }) => {
+    // Yhtiökokous 16.12.2026 ei hyväksynyt LH 19:n jakoa – jakoesitys, pohjapiirrokset ja PDF:t poistettu.
+    await visit(page, path);
+    await expect(page.locator("#jakoesitys")).toHaveCount(0);
+    const html = await page.content();
+    expect(html).not.toMatch(/LH 19A|A 19B|jakoehdotus|delningsförslag|division proposal/i);
+    for (const pdf of ["/docs/pk18-jakoehdotus-julkinen-yhteenveto-20261017.pdf", "/docs/pk18-pohjapiirros-katutaso-lh19a-a19b.pdf", "/docs/pk18-pohjapiirros-pohjakerros-a19b.pdf"]) {
+      expect((await request.get(pdf)).status()).toBe(404);
     }
-    const links = section.locator('a[href$=".pdf"]'); await expect(links).toHaveCount(3);
-    for(const link of await links.all()) {
-      const response = await request.get((await link.getAttribute("href"))!);
-      expect(response.status()).toBe(200); expect(response.headers()["content-type"]).toContain("application/pdf");
-      expect((await response.body()).subarray(0,4).toString()).toBe("%PDF");
-    }
-    await section.getByRole("button").first().click(); await expect(page.getByRole("dialog")).toBeVisible();
-    await page.keyboard.press("Escape"); await expect(page.getByRole("dialog")).toHaveCount(0);
-  });
-  test(`PK18-UAT-04 ${lang}: lähdeuskollinen keskeneräinen esitys`, async ({ page }) => {
-    await visit(page, path); await expect(page.locator("#jakoesitys")).toContainText(t.splitIntro);
-    await expect(page.locator("#jakoesitys")).toContainText(t.splitSummaryNote);
-    expect(t.splitIntro).toMatch(/marraskuu|november|November/);
-    expect(t.splitIntro).toMatch(/ei ole vielä hyväksytty|ännu inte godkänts|has been approved/);
-    await expect(page.locator(`a[href="${SPLIT_SUMMARY_PDF}"]`)).toHaveCount(1);
   });
   test(`PK18-UAT-05 ${lang}: PMO-optio ja tarjouspyynnön tiedot`, async ({ page }) => {
     await visit(page, path); const calc = page.locator("#tilapaketit");

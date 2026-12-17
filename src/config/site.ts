@@ -19,15 +19,8 @@ export const SALE = {
   },
 } as const;
 
-// Osakkaan 17.10.2026 jakoluonnos – ei yhtiökokouksen hyväksymä muutos.
-export const SPLIT = {
-  commercial: { id: "LH 19A", area: 107, shares: [2226, 2332] as const },
-  residential: { id: "A 19B", area: 118, shares: [2333, 2450] as const },
-} as const;
-
 // Pyöristetään kokonaisiin euroihin: 89 000 / 225 = 395,56 → 396 €/m²
 export const SALE_PRICE_PER_SQM = Math.round(SALE.salePriceDebtFree / SALE.area);
-export const SPLIT_SUMMARY_PDF = "/docs/pk18-jakoehdotus-julkinen-yhteenveto-20261017.pdf";
 
 export const BROKER = {
   company: "Asunto Björndahl Kokkola LKV Oy",
